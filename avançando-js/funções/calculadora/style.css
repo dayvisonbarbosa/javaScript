@@ -1,0 +1,63 @@
+@charset "UTF-8";
+
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    background-color: rgb(48, 134, 48);
+    font-family: Arial, Helvetica, sans-serif;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+#calculadora {
+    display: grid;
+    grid-template-rows: repeat(3, 100px);
+    grid-template-columns: repeat(3, 100px);
+    background-color: white;
+    width: 300px;
+    height: 300px;
+}
+
+p {
+    border: 1px solid black;
+    border: 1px solid black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#calc {
+    grid-column: 1 / 4;
+    grid-row: 1 / 2;
+}
+
+#mais {
+    grid-row: 2 / 3;
+    grid-column: 1 / 2;
+}
+
+#menos {
+    grid-row: 2 / 3;
+    grid-column: 2 / 3;
+}
+
+#multi {
+    grid-row: 3 / 4;
+    grid-column: 1 / 2;
+}
+
+#divi {
+    grid-row: 3 / 4;
+    grid-column: 2 / 3;
+}
+
+#res {
+    grid-column: 3 / 4;
+    grid-row: 2 / 4;
+}
