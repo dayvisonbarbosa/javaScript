@@ -8,18 +8,20 @@
 </head>
 <body>
     <section id="calculadora">
-        <p id="calc" class="p">
+        <button id="calc" >
             Num1<input type="number" name="num1" id="num1">
             Num2<input type="number" name="num2" id="num2">
-        </p>
-        <p id="mais" class="p" onclick="somar()">+</p>
-        <p id="menos" class="p">-</p>
-        <p id="multi" class="p">*</p>
-        <p id="divi" class="p">/</p>
-        <p id="res" class="p">=</p>
+        </button>
+        <button id="mais" onclick="somar()">+</button>
+        <button id="menos" onclick="subtrair()">-</button>
+        <button id="multi" onclick="multiplicar()">*</button>
+        <button id="divi" onclick="dividir()">/</button>
+        <button id="res">=</button>
     </section>
     <section id="historico">
-        <h2>Histórico</h2>
+        <select name="select" id="select" size="20">
+            <option>Histórico de Operações</option>
+        </select>
     </section>
 
     <script src="script.js"></script>

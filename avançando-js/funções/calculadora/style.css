@@ -28,7 +28,7 @@ body {
     border-radius: 5px;
 }
 
-.p {
+button {
     border: 1px solid black;
     display: flex;
     justify-content: center;
@@ -75,12 +75,15 @@ input {
 
 #historico {
     background-color: white;
-    width: 200px;
-    height: 300px;
     border: 1px solid black;
     border-radius: 5px;
+    padding: 10px;
 }
 
-h2 {
-    padding: 10px;
+select {
+   padding: 10px;
+}
+
+option {
+    margin-bottom: 5px;
 }
