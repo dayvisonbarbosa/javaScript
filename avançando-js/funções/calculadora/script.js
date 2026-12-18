@@ -18,9 +18,19 @@ function adicionarHistorico(n1, operador, n2, resultado) {
     opcao.textContent = `${n1} ${operador} ${n2} = ${resultado}`;
 
     select.appendChild(opcao);
+
+    num1.value = "";
+    num2.value = "";
+
+    num1.focus();
 }
 
 function obterNumeros() {
+    if (num1.value === "" || num2.value === "") {
+        window.alert("Digite dois números primeiro.")
+        return null;
+    }
+
     return {
         n1: Number(num1.value),
         n2: Number(num2.value)
@@ -28,33 +38,50 @@ function obterNumeros() {
 }
 
 const somar = () => {
-    const { n1, n2 } = obterNumeros();
-    const resultado = n1 + n2;
+    const numeros = obterNumeros();
 
+    if (!numeros) return;
+
+    const resultado = n1 + n2;
     adicionarHistorico(n1, "+", n2, resultado);
 }
 
 const subtrair = () => {
-    const { n1, n2 } = obterNumeros();
-    const resultado = n1 - n2;
+    const numeros = obterNumeros();
 
+    if (!numeros) return;
+
+    const resultado = n1 - n2;
     adicionarHistorico(n1, "-", n2, resultado);
 }
 
 const multiplicar = () => {
-    const { n1, n2 } = obterNumeros();
-    const resultado = n1 * n2;
+    const numeros = obterNumeros();
 
+    if (!numeros) return;
+
+    const resultado = n1 * n2;
     adicionarHistorico(n1, "*", n2, resultado);
 }
 
 const dividir = () => {
-    const { n1, n2 } = obterNumeros();
-    const resultado = n1 / n2;
+    const numeros = obterNumeros();
 
-    adicionarHistorico(n1, "/", n2, resultado);
+    if (!numeros) return;
+    
+    if (n2 === 0) {
+        window.alert("Impossível dividir por 0.");
+
+        num1.value = "";
+        num2.value = "";
+
+        num1.focus();
+    } else {
+        const resultado = n1 / n2;
+
+        adicionarHistorico(n1, "/", n2, resultado);
+    }
 }
-
 
 
 
