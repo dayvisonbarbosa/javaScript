@@ -24,11 +24,6 @@ body {
     border-radius: 8px;
 }
 
-#visu {
-    grid-row: 1/2;
-    grid-column: 1/5;
-}
-
 #painel {
     background-color: rgb(196, 193, 193);
     border: 1px solid black;
@@ -36,6 +31,11 @@ body {
     grid-row: 1/2;
     grid-column: 1/5;
     margin: 10px;
+
+    font-size: 1.5em;
+    padding: 10px;
+    color: white;
+    font-weight: bold;
 }
 
 #um {

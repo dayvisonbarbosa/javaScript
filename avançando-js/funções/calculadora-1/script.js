@@ -1,93 +1,100 @@
-/* - Clicar em 1.
-- Clicar em +.
-- Clicar em 2.
-- Clicar em =.
-- Mostrar 3 no painel. */
-
-
-
-
 const painel = document.getElementById("painel");
 
-let numero = ""
-let array = []
-let tot = 0
+let array = [];
+let numero = "";
+let acabouDeCalcular = false;
 
-function um() {
-    painel.innerHTML += "1"
-    numero += "1"
-    return numero
+function adicionarDigito(digito) {
+    if (acabouDeCalcular) {
+        painel.textContent = "";
+        array = [];
+        acabouDeCalcular = false;
+    }
+
+    painel.textContent += digito;
+    numero += digito;
 }
 
-function dois() {
-    painel.innerHTML += "2"
-    numero += "2"
-    return numero
+function um() { adicionarDigito("1"); }
+function dois() { adicionarDigito("2"); }
+function tres() { adicionarDigito("3"); }
+function quatro() { adicionarDigito("4"); }
+function cinco() { adicionarDigito("5"); }
+function seis() { adicionarDigito("6"); }
+function sete() { adicionarDigito("7"); }
+function oito() { adicionarDigito("8"); }
+function nove() { adicionarDigito("9"); }
+function zero() { adicionarDigito("0"); }
+
+function prepararOperacao(novoOperador) {
+    if (acabouDeCalcular) {
+        acabouDeCalcular = false;
+    }
+
+    if (numero === "") return;
+
+    array.push(Number(numero));
+    array.push(novoOperador);
+    painel.textContent += novoOperador;
+    numero = "";
 }
 
-function tres() {
-    painel.innerHTML += "3"
-    numero += "3"
-    return numero
-}
+function somar() { prepararOperacao("+"); }
+function subtrair() { prepararOperacao("-"); }
+function multi() { prepararOperacao("*"); }
+function divi() { prepararOperacao("/"); }
 
-function quatro() {
-    painel.innerHTML += "4"
-    numero += "4"
-    return numero
-}
+function calcularSequencia(tokens) {
+    let total = tokens[0];
 
-function cinco() {
-    painel.innerHTML += "5"
-    numero += "5"
-    return numero
-}
+    for (let i = 1; i < tokens.length; i += 2) {
+        const op = tokens[i];
+        const proximoNumero = tokens[i + 1];
 
-function seis() {
-    painel.innerHTML += "6"
-    numero += "6"
-    return numero
-}
+        if (op === "+") {
+            total += proximoNumero;
+        } else if (op === "-") {
+            total -= proximoNumero;
+        } else if (op === "*") {
+            total *= proximoNumero;
+        } else if (op === "/") {
+            if (proximoNumero === 0) {
+                return { erro: "Impossível dividir por 0." };
+            }
+            total /= proximoNumero;
+        }
+    }
 
-function sete() {
-    painel.innerHTML += "7"
-    numero += "7"
-    return numero
-}
-
-function oito() {
-    painel.innerHTML += "8"
-    numero += "8"
-    return numero
-}
-
-function nove() {
-    painel.innerHTML += "9"
-    numero += "9"
-    return numero
-}
-
-function zero() {
-    painel.innerHTML += "0"
-    numero += "0"
-    return numero
-}
-
-function somar() {
-    painel.innerHTML += "+"
-    array.push(Number(numero))
-    numero = ""
+    return { erro: null, total };
 }
 
 function igual() {
-    array.push(Number(numero))
+    if (numero === "" || array.length === 0) return;
 
-    for (let num of array) {
-        tot += num;
+    array.push(Number(numero));
+
+    const resultado = calcularSequencia(array);
+
+    if (resultado.erro) {
+        window.alert(resultado.erro);
+        array = [];
+        numero = "";
+        painel.textContent = "";
+        acabouDeCalcular = false;
+        return;
     }
 
-    painel.innerHTML += ` = ${tot}`
-} 
+    painel.textContent += ` = ${resultado.total}`;
+
+    array = [];
+    numero = String(resultado.total);
+    acabouDeCalcular = true;
+}
+
+
+
+
+
 
 
 
